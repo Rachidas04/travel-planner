@@ -58,7 +58,7 @@ def budget_search():
         title='Search by Budget',
         results=results,
         budget=budget,
-
+    )
 @app.route('/destinations')
 def destinations():
     with psycopg.connect(
