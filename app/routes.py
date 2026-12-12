@@ -3,6 +3,7 @@ from app import app
 import os
 import psycopg
 from flask import request
+from app.forms import TripPreferenceForm
 
 
 @app.route('/')
@@ -83,3 +84,45 @@ def destinations():
         title="Destinations",
         destinations=destination_list,
     )
+
+@app.route('/preference', methods=['GET', 'POST'])
+def preference():
+    form = TripPreferenceForm()
+
+    if form.validate_on_submit():
+        with psycopg.connect( host="localhost",
+        port=5432,
+        dbname="travel_planner",
+        user="postgres",
+        password=os.environ.get("DB_PASSWORD")
+
+        ) as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SELECT user_id FROM users WHERE email = %s",
+                    ("sample@example.com",),
+                )
+                user = cursor.fetchone()
+                if user is None:
+                    return 'Demo account is missing.', 500
+
+                start_date = form.start_date.data
+
+                cursor.execute(
+                    """
+                    INSERT INTO trip_preference
+                        (user_id, budget, start_date, end_date, preferred_month)
+                    VALUES (%s, %s, %s, %s, %s)
+                    """,
+                    (
+                        user[0],
+                        form.budget.data,
+                        start_date,
+                        form.end_date.data,
+                        start_date.month,
+                    ),
+                )
+            
+        return 'Trip preference saved'
+
+    return render_template('preference.html', form=form)
