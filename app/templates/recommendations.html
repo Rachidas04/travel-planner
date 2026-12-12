@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Recommended Destinations</h1>
+
+    <p>Your saved budget is €{{ budget }}.</p>
+
+    {% if results is not none %}
+        <h2>Results for a budget of €{{ budget }}</h2>
+
+        {% for destination in results %}
+            <div>
+                <h3>{{ destination[0] }}, {{ destination[1] }}</h3>
+                <p>Sample estimated cost: €{{ destination[2] }}</p>
+            </div>
+        {% else %}
+            <p>No destinations found within this sample budget.</p>
+        {% endfor %}
+    {% endif %}
+{% endblock %}
