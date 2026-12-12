@@ -47,7 +47,7 @@ if not password:
 
 # Connect to the Travel Planner database.
 with psycopg.connect(
-    host="localhost",
+    host=os.environ.get("DB_HOST", "localhost"),
     port=5432,
     dbname="travel_planner",
     user="postgres",

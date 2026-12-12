@@ -36,7 +36,7 @@ def budget_search():
 
     if budget is not None and budget >= 0:
         with psycopg.connect(
-            host="localhost",
+            host=os.environ.get("DB_HOST", "localhost"),
             port=5432,
             dbname="travel_planner",
             user="postgres",
@@ -63,7 +63,7 @@ def budget_search():
 @app.route('/destinations')
 def destinations():
     with psycopg.connect(
-        host="localhost",
+        host=os.environ.get("DB_HOST", "localhost"),
         port=5432,
         dbname="travel_planner",
         user="postgres",
@@ -91,7 +91,7 @@ def destinations():
 def recommendations():
     
     with psycopg.connect(
-        host="localhost",
+        host=os.environ.get("DB_HOST", "localhost"),
         port=5432,
         dbname="travel_planner",
         user="postgres",
@@ -138,7 +138,7 @@ def preference():
     form = TripPreferenceForm()
 
     if form.validate_on_submit():
-        with psycopg.connect( host="localhost",
+        with psycopg.connect( host=os.environ.get("DB_HOST", "localhost"),
         port=5432,
         dbname="travel_planner",
         user="postgres",
