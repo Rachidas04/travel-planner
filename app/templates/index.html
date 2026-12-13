@@ -9,9 +9,10 @@
     </p>
 
     <h2>Explore destinations</h2>
+<div class=""destination-grid></div>
 
     {% for destination in destinations %}
-        <div>
+        <div class="destination-card">
             <h3>{{ destination.name }}</h3>
             <p>Great for: {{ destination.interest }}</p>
         </div>
