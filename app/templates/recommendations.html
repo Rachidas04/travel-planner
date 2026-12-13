@@ -7,14 +7,16 @@
 
     {% if results is not none %}
         <h2>Results for a budget of €{{ budget }}</h2>
-
+    <div class="destination-grid">
         {% for destination in results %}
-            <div>
+            <div class="destination-card">
                 <h3>{{ destination[0] }}, {{ destination[1] }}</h3>
                 <p>Sample estimated cost: €{{ destination[2] }}</p>
             </div>
         {% else %}
+
             <p>No destinations found within this sample budget.</p>
         {% endfor %}
+    </div>
     {% endif %}
 {% endblock %}

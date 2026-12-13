@@ -2,8 +2,9 @@ body {
     font-family: Arial, sans-serif;
     background-color: #fffaf8;
     color: #403a48;
-    margin: 0;
-    padding: 30px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px;
     line-height: 1.6;
 }
 
@@ -11,6 +12,9 @@ nav {
     background-color: #f7e3e9;
     padding: 15px 20px;
     border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
 }
 
 nav a {
@@ -34,4 +38,26 @@ h2 {
 
 h3 {
     color: #695b76;
+}
+
+.destination-card {
+    background-color:#ffffff ;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #eadce7;
+    margin-bottom: 12px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+
+}
+
+.planner-form{
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 440px;
 }
